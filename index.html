@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microcasa de Madeira</title>
+<meta name="claude:search" content="Guia de obra de uma casa de ferramentas de 2,5 por 2,5 m em pinus reaproveitado, organizado em abas por etapa. A aba Fundação traz planta vista de cima, lista de peças, montagem dos encaixes e decisões tomadas; as demais abas são etapas a preencher. Visual de prancha técnica com cores de madeira. Também pode ser chamado de projeto de casinha de ferramentas ou tiny shed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: prancha técnica, abas no topo, uma coluna de leitura até 860px */
+:root{--bg:#f3f4f0;--surface:#fff;--ink:#1c231f;--muted:#5d6760;--line:#d5d9d0;--wood:#b06f14;--wood-soft:#f3e2c4;--teal:#1b756d;--block:#8d938d;--screw:#c8472a;
+--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141916;--surface:#1c231f;--ink:#e8ece6;--muted:#9aa49c;--line:#2f3a33;--wood:#e0a04a;--wood-soft:#3a2d17;--teal:#4cc0b4;--block:#7b827c;--screw:#f0795c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141916;--surface:#1c231f;--ink:#e8ece6;--muted:#9aa49c;--line:#2f3a33;--wood:#e0a04a;--wood-soft:#3a2d17;--teal:#4cc0b4;--block:#7b827c;--screw:#f0795c;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.1;margin:0}
+a{color:var(--teal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:28px 16px 0;max-width:860px;margin:0 auto}
+header p{margin:6px 0 0;color:var(--muted)}
+h1{font-size:40px;font-weight:700;letter-spacing:.01em}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;margin-top:18px}
+nav div{display:flex;gap:4px;overflow-x:auto;max-width:860px;margin:0 auto;padding:0 12px}
+nav a{flex:none;padding:12px 12px;text-decoration:none;color:var(--muted);font-weight:500;border-bottom:3px solid transparent;font-size:15px}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--wood)}
+nav a:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+main{max-width:860px;margin:0 auto;padding:8px 16px 64px}
+section.p{padding-top:8px}
+</style>
+<header>
+<h1>Microcasa de Madeira</h1>
+<p>Casa de ferramentas 2,5 × 2,5 m em pinus reaproveitado, tábuas de 2,5 × 7 cm laminadas.</p>
+</header>
+<nav aria-label="Etapas da obra"><div>
+<a href="#fundacao" data-tab="fundacao">Fundação</a>
+<a href="#laterais" data-tab="laterais">Laterais</a>
+<a href="#lateral-entrada" data-tab="lateral-entrada">Lateral entrada</a>
+<a href="#telhado" data-tab="telhado">Telhado</a>
+<a href="#revestimentos-internos" data-tab="revestimentos-internos">Revestimentos internos</a>
+<a href="#revestimentos-externos" data-tab="revestimentos-externos">Revestimentos externos</a>
+</div></nav>
+<main>
+
+<section class="p" id="p-fundacao" data-panel="fundacao">
+<style>
+.blk{margin-top:36px}
+.blk h2{font-size:30px;font-weight:700;margin-bottom:6px}
+.blk>p{margin:0 0 14px;max-width:65ch}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;margin:14px 0}
+.fig svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.facts div{border-left:3px solid var(--wood);padding:2px 0 2px 10px}
+.facts b{display:block;font:700 26px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+th{font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{white-space:nowrap}
+.sub{font:700 20px var(--display);margin:22px 0 8px}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:10px}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px 12px 52px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:14px;top:10px;font:700 24px var(--display);color:var(--wood)}
+ol.steps b{display:block}
+.dec{display:grid;gap:10px}
+.dec div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.dec b{display:block;margin-bottom:2px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;margin-right:6px;background:var(--wood-soft);color:var(--ink)}
+.tag.ok{background:var(--teal);color:var(--bg)}
+.tag.no{background:var(--line);color:var(--muted)}
+</style>
+
+<div class="blk" id="descricao">
+<h2>Descrição</h2>
+<p>Quadro de pinus de 2,64 × 2,5 m sobre 20 blocos de concreto. Duas vigas laterais ficam por fora; as vigas de topo e fundo encostam entre elas e são fixadas por parafusos que atravessam a lateral. Quatro transversais fecham o quadro por dentro e sustentam o piso.</p>
+<div class="facts">
+<div><b>2,64 × 2,5 m</b><span>medida externa</span></div>
+<div><b>2,5 × 2,36 m</b><span>medida interna</span></div>
+<div><b>8 vigas</b><span>3 tábuas laminadas cada</span></div>
+<div><b>20 blocos</b><span>vão máximo 0,83 m</span></div>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 380 330" role="img" aria-label="Planta da fundação vista de cima: quadro de vigas, quatro transversais e 20 blocos">
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--line)" stroke-width=".5"/></pattern></defs>
+<rect width="380" height="330" fill="url(#g)" opacity=".6"/>
+<g fill="var(--block)" opacity=".85">
+<rect x="55.5" y="45.5" width="16" height="16"/><rect x="136.8" y="45.5" width="16" height="16"/><rect x="218.2" y="45.5" width="16" height="16"/><rect x="299.5" y="45.5" width="16" height="16"/>
+<rect x="55.5" y="275.5" width="16" height="16"/><rect x="136.8" y="275.5" width="16" height="16"/><rect x="218.2" y="275.5" width="16" height="16"/><rect x="299.5" y="275.5" width="16" height="16"/>
+<rect x="55.5" y="122.2" width="16" height="16"/><rect x="299.5" y="122.2" width="16" height="16"/><rect x="55.5" y="198.8" width="16" height="16"/><rect x="299.5" y="198.8" width="16" height="16"/>
+<rect x="136.8" y="91.5" width="16" height="16"/><rect x="218.2" y="91.5" width="16" height="16"/><rect x="136.8" y="137.5" width="16" height="16"/><rect x="218.2" y="137.5" width="16" height="16"/>
+<rect x="136.8" y="183.5" width="16" height="16"/><rect x="218.2" y="183.5" width="16" height="16"/><rect x="136.8" y="229.5" width="16" height="16"/><rect x="218.2" y="229.5" width="16" height="16"/>
+</g>
+<g fill="var(--wood)">
+<rect x="60" y="50" width="7" height="237"/><rect x="304" y="50" width="7" height="237"/>
+<rect x="67" y="50" width="237" height="7"/><rect x="67" y="280" width="237" height="7"/>
+</g>
+<g fill="var(--teal)">
+<rect x="67" y="96" width="237" height="7"/><rect x="67" y="142" width="237" height="7"/><rect x="67" y="188" width="237" height="7"/><rect x="67" y="234" width="237" height="7"/>
+</g>
+<g fill="var(--screw)">
+<circle cx="63.5" cy="68" r="2"/><circle cx="63.5" cy="82" r="2"/><circle cx="63.5" cy="255" r="2"/><circle cx="63.5" cy="269" r="2"/>
+<circle cx="307.5" cy="68" r="2"/><circle cx="307.5" cy="82" r="2"/><circle cx="307.5" cy="255" r="2"/><circle cx="307.5" cy="269" r="2"/>
+<circle cx="63.5" cy="99.5" r="2"/><circle cx="63.5" cy="145.5" r="2"/><circle cx="63.5" cy="191.5" r="2"/><circle cx="63.5" cy="237.5" r="2"/>
+<circle cx="307.5" cy="99.5" r="2"/><circle cx="307.5" cy="145.5" r="2"/><circle cx="307.5" cy="191.5" r="2"/><circle cx="307.5" cy="237.5" r="2"/>
+</g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="11" fill="var(--ink)" text-anchor="middle">
+<text x="187" y="22">2,64 m (externo)</text>
+<line x1="60" y1="30" x2="311" y2="30" stroke="var(--muted)"/><line x1="60" y1="26" x2="60" y2="34" stroke="var(--muted)"/><line x1="311" y1="26" x2="311" y2="34" stroke="var(--muted)"/>
+<text x="26" y="172" transform="rotate(-90 26 172)">2,5 m</text>
+<line x1="40" y1="50" x2="40" y2="287" stroke="var(--muted)"/><line x1="36" y1="50" x2="44" y2="50" stroke="var(--muted)"/><line x1="36" y1="287" x2="44" y2="287" stroke="var(--muted)"/>
+<text x="187" y="124" font-size="10" fill="var(--muted)">0,42 m livres entre vigas</text>
+</g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="11" fill="var(--ink)">
+<rect x="60" y="306" width="12" height="8" fill="var(--wood)"/><text x="76" y="314">perímetro</text>
+<rect x="140" y="306" width="12" height="8" fill="var(--teal)"/><text x="156" y="314">transversais</text>
+<rect x="236" y="306" width="10" height="10" fill="var(--block)"/><text x="250" y="314">blocos</text>
+<circle cx="306" cy="310" r="2.5" fill="var(--screw)"/><text x="313" y="314">parafusos</text>
+</g>
+</svg>
+<figcaption>Vista de cima, sem escala exata. Piso de compensado fica sobre as transversais.</figcaption>
+</figure>
+</div>
+
+<div class="blk" id="lista-de-pecas">
+<h2>Lista de peças</h2>
+<p>Todas as tábuas têm 2,5 m. Cada uma sai de dois pedaços de 1 m e um de 0,5 m, com emendas alternadas entre as camadas.</p>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Medida</th><th>Qtd.</th><th>Observação</th></tr></thead>
+<tbody>
+<tr><td>Tábua de pinus</td><td class="n">2,5 × 7 cm × 2,5 m</td><td class="n">24</td><td>8 vigas de 3 tábuas: 2 laterais, topo, fundo e 4 transversais</td></tr>
+<tr><td>Pedaços de 1 m</td><td class="n">2,5 × 7 cm</td><td class="n">48</td><td>2 por tábua</td></tr>
+<tr><td>Pedaços de 0,5 m</td><td class="n">2,5 × 7 cm</td><td class="n">24</td><td>1 por tábua</td></tr>
+<tr><td>Pinus a comprar</td><td class="n">60 m (66 m com perda)</td><td class="n">~22</td><td>barras de 3 m, ou palete desmontado</td></tr>
+<tr><td>Blocos de concreto</td><td class="n">—</td><td class="n">20</td><td>12 no perímetro, 8 sob as transversais</td></tr>
+<tr><td>Manta entre bloco e madeira</td><td class="n">—</td><td class="n">20 recortes</td><td>barreira de umidade</td></tr>
+<tr><td>Parafuso Torx estrutural</td><td class="n">6 × 120 mm</td><td class="n">32</td><td>passam pela lateral até o topo da viga; furo-guia antes</td></tr>
+<tr><td>Parafuso chipboard</td><td class="n">5 × 70 mm</td><td class="n">220 a 250</td><td>laminar as 3 tábuas, com cola</td></tr>
+<tr><td>Parafuso chipboard</td><td class="n">4 × 40 mm</td><td class="n">~150</td><td>piso, a cada 15 cm</td></tr>
+<tr><td>Cantoneira de aço 60 × 60 × 50 mm</td><td class="n">furo 8,5 mm</td><td class="n">8</td><td>kit do anúncio de exemplo; ver Decisões</td></tr>
+<tr><td>Tira-fundo com arruela</td><td class="n">5/16" × 2"</td><td class="n">1 por furo</td><td>furo-guia de 6 mm; contar ao receber a cantoneira</td></tr>
+<tr><td>Compensado 14 mm</td><td class="n">1,10 × 2,20 m</td><td class="n">3</td><td>R$ 81,90 cada, R$ 245,70 no total</td></tr>
+<tr><td>Cola de madeira, tinta antiferrugem</td><td class="n">—</td><td class="n">—</td><td>cola nas camadas; retoque nas cantoneiras</td></tr>
+</tbody></table></div>
+<p class="sub" style="margin-top:20px">Exemplo de cantoneira</p>
+<p>Kit com 8 peças, 60 × 60 × 50 mm, acabamento preto semifosco, R$ 59,34. Anúncio usado como referência: <a href="https://meli.la/2aUwajh">meli.la/2aUwajh</a>. A espessura do aço não aparece inteira no anúncio e precisa ser confirmada com o vendedor, com mínimo de 3 mm. Essa peça serve para firmar a geometria; o peso vai para os blocos.</p>
+</div>
+
+<div class="blk" id="como-montar">
+<h2>Como montar</h2>
+<p>Duas figuras mostram a viga e o encaixe. As quatro etapas seguem a ordem da obra.</p>
+<figure class="fig">
+<svg viewBox="0 0 520 250" role="img" aria-label="Corte da viga laminada com três tábuas e vista de cima do encaixe de topo com parafusos e cantoneira">
+<g font-family="IBM Plex Sans,sans-serif" font-size="11" fill="var(--ink)">
+<text x="20" y="20" font-weight="600">A. Viga laminada (corte)</text>
+<g stroke="var(--ink)" stroke-width="1">
+<rect x="50" y="40" width="70" height="25" fill="var(--wood)" opacity=".95"/>
+<rect x="50" y="65" width="70" height="25" fill="var(--wood)" opacity=".75"/>
+<rect x="50" y="90" width="70" height="25" fill="var(--wood)" opacity=".55"/>
+</g>
+<g stroke="var(--screw)" stroke-width="2" stroke-dasharray="4 3"><line x1="72" y1="30" x2="72" y2="125"/><line x1="98" y1="30" x2="98" y2="125"/></g>
+<text x="130" y="56">tábua 2,5 cm</text><text x="130" y="81">tábua 2,5 cm</text><text x="130" y="106">tábua 2,5 cm</text>
+<text x="20" y="150">Largura 7 cm, altura 7,5 cm.</text>
+<text x="20" y="166">Cola entre as camadas e chipboard 5 × 70.</text>
+<text x="20" y="182">Emendas de 1 m e 0,5 m em pontos diferentes.</text>
+<text x="270" y="20" font-weight="600">B. Encaixe de topo (vista de cima)</text>
+<rect x="280" y="40" width="60" height="190" fill="var(--wood)" opacity=".95" stroke="var(--ink)"/>
+<rect x="340" y="40" width="160" height="60" fill="var(--wood)" opacity=".6" stroke="var(--ink)"/>
+<g stroke="var(--screw)" stroke-width="2.5" stroke-dasharray="5 3"><line x1="285" y1="58" x2="360" y2="58"/><line x1="285" y1="82" x2="360" y2="82"/></g>
+<path d="M340 100H388V108H348V148H340Z" fill="var(--teal)" stroke="var(--ink)" stroke-width=".8"/>
+<circle cx="368" cy="104" r="2.5" fill="var(--bg)"/><circle cx="344" cy="130" r="2.5" fill="var(--bg)"/>
+<text x="290" y="244">lateral (por fora)</text>
+<text x="350" y="30">viga de topo</text>
+<text x="360" y="128">cantoneira no canto interno</text>
+<text x="365" y="62" fill="var(--screw)">parafuso 6 × 120</text>
+<text x="365" y="86" fill="var(--screw)">atravessa a lateral</text>
+</g>
+</svg>
+<figcaption>Tracejado vermelho: parafusos. Parafuso na ponta da viga segura cerca de 75% do que seguraria na lateral da fibra, por isso há cantoneira e o peso vai nos blocos.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Laminar cada viga</b>Passe cola entre as tábuas, junte as três e aperte com chipboard 5 × 70, alternando as emendas.</li>
+<li><b>Furar e escolher a fixação</b>Opção 1: 4 a 6 furos transversais longos com Torx 6 × 120 pela lateral. Opção 2: cantoneira por fora do canto. A escolha atual é Torx mais cantoneira interna.</li>
+<li><b>Montar sobre os blocos</b>Nivele os 20 blocos, ponha a manta, apoie as vigas laterais e encoste topo e fundo entre elas.</li>
+<li><b>Fixar as transversais</b>Encaixe as 4 transversais sobre os blocos e prenda com parafuso passante pela lateral. Depois pregue o piso a cada 15 cm.</li>
+</ol>
+</div>
+
+<div class="blk" id="decisoes">
+<h2>Decisões</h2>
+<div class="dec">
+<div><span class="tag ok">Escolhido</span><b>Encaixe de topo com parafuso transversal</b>Quadro de 2,64 × 2,5 m, todas as vigas com 2,5 m. Simplifica o corte e mantém as laterais iguais.</div>
+<div><span class="tag ok">Escolhido</span><b>Piso de compensado 14 mm</b>Três chapas. Um piso de tábuas encaixadas por cima pode ser aplicado depois, perpendicular às transversais e pregado nelas.</div>
+<div><span class="tag ok">Escolhido</span><b>Cantoneira do anúncio de exemplo</b>8 peças: 4 nos cantos internos e 4 nas pontas das transversais ou de reserva. Fixar com tira-fundo 5/16" × 2" e arruela, furo-guia de 6 mm. Confirmar espessura mínima de 3 mm e retocar com tinta antiferrugem.</div>
+<div><span class="tag ok">Escolhido</span><b>4 transversais sobre blocos</b>Cerca de 0,49 m de eixo a eixo, 0,42 m livres.</div>
+<div><span class="tag no">Descartado</span><b>Encaixe de moinho</b>Quadro de 2,57 m e peças diferentes, mais difícil de cortar.</div>
+<div><span class="tag no">Descartado</span><b>Meia-madeira e corte a 45°</b>Deixa as laterais com tamanhos diferentes e o vão interno em 2,36 m.</div>
+<div><span class="tag no">Descartado</span><b>Cantoneira de móvel</b>Não tem resistência para obra civil.</div>
+</div>
+</div>
+</section>
+
+<style>
+.empty{margin-top:36px;border:1px dashed var(--line);border-radius:6px;padding:28px 18px}
+.empty h2{font-size:30px;margin-bottom:6px}
+.empty p{margin:0;color:var(--muted)}
+</style>
+<section class="p" id="p-laterais" data-panel="laterais" hidden>
+<div class="blk" id="lat-descricao">
+<h2>Descrição</h2>
+<p>Três paredes iguais, com o mesmo desenho da fundação em pé: dois montantes de 2,0 m por fora, travessas de topo e base e 4 transversais verticais a cada 0,50 m. Entre as transversais entram tábuas simples na horizontal, em duas fileiras, a 0,75 m e a 1,5 m do piso.</p>
+<div class="facts">
+<div><b>2,5 × 2,0 m</b><span>cada parede</span></div>
+<div><b>8 vigas</b><span>de 3 tábuas, por parede</span></div>
+<div><b>10 tábuas simples</b><span>5 por fileira, 2 fileiras</span></div>
+<div><b>3 paredes</b><span>a entrada vem depois</span></div>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 380 330" role="img" aria-label="Vista frontal da lateral: quatro vigas verticais e tábuas simples horizontais a 0,75 e 1,5 metro">
+<defs><pattern id="g2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--line)" stroke-width=".5"/></pattern></defs>
+<rect width="380" height="330" fill="url(#g2)" opacity=".6"/>
+<rect x="40" y="270" width="250" height="12" fill="var(--block)" opacity=".7"/>
+<g fill="var(--wood)"><rect x="50" y="86" width="9" height="184"/><rect x="271" y="86" width="9" height="184"/><rect x="59" y="86" width="212" height="9"/><rect x="59" y="261" width="212" height="9"/></g>
+<g fill="var(--teal)"><rect x="91.5" y="95" width="9" height="166"/><rect x="137.5" y="95" width="9" height="166"/><rect x="183.5" y="95" width="9" height="166"/><rect x="229.5" y="95" width="9" height="166"/></g>
+<g fill="#8e44ad">
+<rect x="59" y="128.5" width="32.5" height="7"/><rect x="100.5" y="128.5" width="37" height="7"/><rect x="146.5" y="128.5" width="37" height="7"/><rect x="192.5" y="128.5" width="37" height="7"/><rect x="238.5" y="128.5" width="32.5" height="7"/>
+<rect x="59" y="197.5" width="32.5" height="7"/><rect x="100.5" y="197.5" width="37" height="7"/><rect x="146.5" y="197.5" width="37" height="7"/><rect x="192.5" y="197.5" width="37" height="7"/><rect x="238.5" y="197.5" width="32.5" height="7"/>
+</g>
+<g fill="var(--ink)" opacity=".75"><path d="M59 95h14v4H63v10h-4z"/><path d="M271 95h-14v4h10v10h4z"/><path d="M59 261h14v-4H63v-10h-4z"/><path d="M271 261h-14v-4h10v-10h4z"/><path d="M100.5 95h10v4h-6v8h-4z"/><path d="M100.5 261h10v-4h-6v-8h-4z"/><path d="M146.5 95h10v4h-6v8h-4z"/><path d="M146.5 261h10v-4h-6v-8h-4z"/><path d="M192.5 95h10v4h-6v8h-4z"/><path d="M192.5 261h10v-4h-6v-8h-4z"/><path d="M238.5 95h10v4h-6v8h-4z"/><path d="M238.5 261h10v-4h-6v-8h-4z"/></g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="11" fill="var(--ink)" text-anchor="middle">
+<text x="165" y="46">2,5 m</text><line x1="50" y1="56" x2="280" y2="56" stroke="var(--muted)"/><line x1="50" y1="52" x2="50" y2="60" stroke="var(--muted)"/><line x1="280" y1="52" x2="280" y2="60" stroke="var(--muted)"/>
+<text x="18" y="182">2,0 m</text><line x1="34" y1="86" x2="34" y2="270" stroke="var(--muted)"/><line x1="30" y1="86" x2="38" y2="86" stroke="var(--muted)"/><line x1="30" y1="270" x2="38" y2="270" stroke="var(--muted)"/>
+<text x="318" y="136" text-anchor="start">1,5 m</text><text x="318" y="205" text-anchor="start">0,75 m</text>
+<text x="165" y="300" fill="var(--muted)">viga da fundação</text>
+</g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="11" fill="var(--ink)">
+<rect x="40" y="312" width="12" height="8" fill="var(--wood)"/><text x="56" y="320">montantes, travessas</text>
+<rect x="160" y="312" width="12" height="8" fill="var(--teal)"/><text x="176" y="320">4 vigas em pé</text>
+<rect x="260" y="312" width="12" height="8" fill="#8e44ad"/><text x="276" y="320">tábua simples</text>
+</g>
+<g stroke="var(--muted)" stroke-width=".7"><line x1="38" y1="75" x2="50" y2="88"/><line x1="96" y1="77" x2="96" y2="86"/><line x1="287" y1="132" x2="271" y2="132"/></g>
+<g fill="var(--wood-soft)" stroke="var(--wood)" stroke-width="1.2"><circle cx="32" cy="68" r="9"/><circle cx="96" cy="68" r="9"/><circle cx="298" cy="132" r="9"/></g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="32" y="72">A</text><text x="96" y="72">B</text><text x="298" y="136">C</text></g>
+</svg>
+<figcaption>Vista frontal conforme o desenho da Daniela. A, B e C marcam os encontros detalhados em Como montar.</figcaption>
+</figure>
+</div>
+
+<div class="blk" id="lat-lista">
+<h2>Lista de peças</h2>
+<p>Quantidades por parede e para as três. As transversais em pé medem 1,86 m, que é a altura de 2,0 m menos as duas travessas de 7 cm.</p>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Medida</th><th>Por parede</th><th>3 paredes</th></tr></thead>
+<tbody>
+<tr><td>Montantes (2 vigas)</td><td class="n">3 tábuas de 2,5 × 7 cm × 2,0 m</td><td class="n">6 tábuas</td><td class="n">18</td></tr>
+<tr><td>Travessas de topo e base (2 vigas)</td><td class="n">3 tábuas × 2,36 m</td><td class="n">6 tábuas</td><td class="n">18</td></tr>
+<tr><td>Transversais em pé (4 vigas)</td><td class="n">3 tábuas × 1,86 m</td><td class="n">12 tábuas</td><td class="n">36</td></tr>
+<tr><td>Tábuas simples horizontais</td><td class="n">1 tábua × ~0,5 m</td><td class="n">10</td><td class="n">30</td></tr>
+<tr><td>Pinus total</td><td class="n">53,5 m por parede</td><td class="n">53,5 m</td><td class="n">161 m (177 m com 10% de perda, ~59 barras de 3 m)</td></tr>
+<tr><td>Parafuso Torx estrutural 6 × 120</td><td class="n">4 por ponta de travessa, 2 por ponta de transversal</td><td class="n">32</td><td class="n">96</td></tr>
+<tr><td>Chipboard 5 × 70 (laminar)</td><td class="n">com cola entre as tábuas</td><td class="n">~190</td><td class="n">~570</td></tr>
+<tr><td>Chipboard 5 × 70 (tábuas simples)</td><td class="n">1 por ponta</td><td class="n">20</td><td class="n">60</td></tr>
+<tr><td>Cantoneira 60 × 60 × 50 mm</td><td class="n">4 cantos do quadro + 8 pontas das vigas em pé</td><td class="n">12</td><td class="n">36 (5 kits de 8, ~R$ 297)</td></tr>
+<tr><td>Tira-fundo 5/16" × 2" com arruela</td><td class="n">1 por furo da cantoneira</td><td class="n">contar</td><td class="n">contar</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="blk" id="lat-montar">
+<h2>Como montar</h2>
+<p>Monte cada parede deitada no chão, bem apoiada, e levante só depois de conferir o esquadro.</p>
+<figure class="fig">
+<svg viewBox="0 0 380 220" role="img" aria-label="Conferência do esquadro: as duas diagonais da parede devem ter a mesma medida">
+<rect x="90" y="25" width="200" height="160" fill="var(--wood-soft)" stroke="var(--wood)" stroke-width="3"/>
+<g stroke="var(--screw)" stroke-width="2" stroke-dasharray="6 4"><line x1="90" y1="25" x2="290" y2="185"/><line x1="290" y1="25" x2="90" y2="185"/></g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="12" fill="var(--ink)" text-anchor="middle"><text x="190" y="12">2,5 m</text><text x="190" y="206">as duas diagonais iguais, cerca de 3,20 m</text></g>
+</svg>
+<figcaption>Medida de canto externo a canto externo. Diferença maior que 5 mm pede ajuste antes de apertar tudo.</figcaption>
+</figure>
+<figure class="fig">
+<svg viewBox="0 0 380 510" role="img" aria-label="Detalhe dos três encontros da parede: canto do quadro, ponta da viga em pé e tábua simples no encaixe">
+<g font-family="IBM Plex Sans,sans-serif" fill="var(--ink)">
+<text x="20" y="24" font-size="14" font-weight="600">A. Canto do quadro</text>
+<rect x="60" y="40" width="30" height="100" fill="var(--wood)"/><rect x="90" y="40" width="200" height="30" fill="var(--wood)"/>
+<g stroke="var(--screw)" stroke-width="2" stroke-dasharray="5 3"><line x1="64" y1="49" x2="150" y2="49"/><line x1="64" y1="61" x2="150" y2="61"/></g>
+<path d="M90 70h32v8H98v26h-8z" fill="var(--ink)" opacity=".75"/>
+<text x="132" y="104" font-size="12">Cantoneira 60 × 60 × 50</text>
+<text x="132" y="124" font-size="12">Torx 6 × 120, 4 por ponta</text>
+<text x="20" y="176" font-size="14" font-weight="600">B. Ponta da viga em pé</text>
+<rect x="60" y="192" width="230" height="30" fill="var(--wood)"/><rect x="160" y="222" width="30" height="90" fill="var(--teal)"/>
+<g stroke="var(--screw)" stroke-width="2" stroke-dasharray="5 3"><line x1="168" y1="196" x2="168" y2="262"/><line x1="182" y1="196" x2="182" y2="262"/></g>
+<path d="M190 222h32v8h-24v26h-8z" fill="var(--ink)" opacity=".75"/>
+<text x="236" y="252" font-size="12">Cantoneira</text>
+<text x="236" y="272" font-size="12">Torx 6 × 120, 2 por ponta</text>
+<text x="64" y="244" font-size="12">Travessa</text>
+<text x="64" y="290" font-size="12">Viga em pé</text>
+<text x="20" y="344" font-size="14" font-weight="600">C. Tábua simples no encaixe (corte de cima)</text>
+<g fill="var(--teal)"><rect x="60" y="368" width="30" height="20"/><rect x="60" y="408" width="30" height="20"/><rect x="240" y="368" width="30" height="20"/><rect x="240" y="408" width="30" height="20"/></g>
+<rect x="60" y="388" width="210" height="20" fill="#8e44ad"/>
+<g stroke="var(--screw)" stroke-width="2" stroke-dasharray="5 3"><line x1="75" y1="432" x2="75" y2="394"/><line x1="255" y1="432" x2="255" y2="394"/></g>
+<g font-size="12" text-anchor="middle"><text x="75" y="360">viga em pé</text><text x="255" y="360">viga em pé</text><text x="165" y="360">face interna</text><text x="165" y="448">face externa</text></g>
+<text x="20" y="472" font-size="12">Tábua simples de 2,5 cm no lugar da camada do meio</text>
+<text x="20" y="490" font-size="12">Chipboard 5 × 70, 1 por ponta</text>
+</g>
+</svg>
+<figcaption>Os três encontros da parede. Tracejado vermelho: parafusos.</figcaption>
+</figure>
+<ol class="steps">
+<li><b>Laminar as vigas</b>Mesmo método da fundação: cola entre as tábuas, chipboard 5 × 70 em zigue-zague, emendas deslocadas.</li>
+<li><b>Preparar o encaixe nas vigas em pé</b>Marque 0,75 m e 1,5 m do piso e abra em cada viga o vão onde entra a tábua simples (a confirmar, ver Decisões).</li>
+<li><b>Montar o quadro</b>Montantes por fora, travessas de topo e base entre eles, as 4 vigas em pé a cada 0,5 m. Parafuse com Torx 6 × 120, com furo-guia.</li>
+<li><b>Encaixar as tábuas simples</b>Coloque as 5 tábuas de cada fileira nos vãos e prenda com 1 chipboard por ponta.</li>
+<li><b>Conferir o esquadro</b>Meça as diagonais. Com as medidas iguais, instale as 12 cantoneiras: 4 nos cantos do quadro e 8 nas pontas das vigas em pé.</li>
+<li><b>Levantar sobre a fundação</b>Apoie sobre a viga do perímetro, alinhe pela borda externa e escore provisoriamente.</li>
+</ol>
+</div>
+
+<div class="blk" id="lat-decisoes">
+<h2>Decisões</h2>
+<div class="dec">
+<div><span class="tag ok">Escolhido</span><b>Mesmo desenho da fundação, em pé</b>Montantes por fora, travessas encaixadas entre eles e todas as vigas laminadas em três tábuas.</div>
+<div><span class="tag ok">Escolhido</span><b>Parede de 2,5 × 2,0 m</b>Montante de 2,0 m, travessas de 2,36 m e transversais em pé de 1,86 m. Assumido a partir do pedido: confirmar se os 2,5 m são a medida externa.</div>
+<div><span class="tag ok">Escolhido</span><b>4 transversais em pé a cada 0,50 m</b>Cerca de 0,42 m livres entre vigas.</div>
+<div><span class="tag ok">Escolhido</span><b>Tábuas simples horizontais a 0,75 m e 1,5 m</b>Uma só tábua de 2,5 × 7 cm por vão, entrando no encaixe das vigas em pé. São 5 por fileira.</div>
+<div><span class="tag ok">Escolhido</span><b>Começar pelas 3 paredes sem porta</b>A parede da entrada muda os reforços e fica para a aba seguinte.</div>
+<div><span class="tag ok">Escolhido</span><b>Mesma fixação da fundação</b>Torx 6 × 120 mais cantoneira do mesmo kit nos 4 cantos do quadro e nas 8 pontas das vigas em pé. As tábuas simples levam só chipboard.</div>
+<div><span class="tag">Em aberto</span><b>Forma do encaixe</b>Hipótese: a camada do meio da viga em pé fica aberta no ponto da tábua, que ocupa esse lugar. Falta confirmar e definir o comprimento exato da tábua.</div>
+<div><span class="tag">Em aberto</span><b>Fixação na fundação e cantos</b>Falta decidir parafuso, cantoneira ou barra de ancoragem na viga do perímetro, e como as paredes se unem nos cantos, já que a fundação mede 2,64 × 2,5 m.</div>
+</div>
+</div>
+</section>
+<section class="p" id="p-lateral-entrada" data-panel="lateral-entrada" hidden>
+<div class="blk" id="ent-descricao">
+<h2>Descrição</h2>
+<p>Parede de 2,5 × 2,0 m com porta de 1,0 m no centro, a 0,75 m de cada canto, abrindo para fora. O vão é formado por duas ombreiras e uma verga. A travessa de base passa inteira sob a porta e vira a soleira. Os lados levam só tábuas simples, sem vigas em pé extras.</p>
+<div class="facts">
+<div><b>1,0 m</b><span>vão livre da porta</span></div>
+<div><b>~1,79 m</b><span>altura livre sob a verga</span></div>
+<div><b>7 vigas</b><span>de 3 tábuas, na parede</span></div>
+<div><b>4 tábuas simples</b><span>2 por lado</span></div>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 380 340" role="img" aria-label="Vista frontal da parede de entrada: vão de 1,0 m com duas ombreiras, verga e travessa de base inteira">
+<defs><pattern id="g3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--line)" stroke-width=".5"/></pattern></defs>
+<rect width="380" height="340" fill="url(#g3)" opacity=".6"/>
+<rect x="40" y="270" width="250" height="12" fill="var(--block)" opacity=".7"/>
+<rect x="119" y="104.5" width="92" height="156.5" fill="none" stroke="var(--muted)" stroke-width="1" stroke-dasharray="5 4"/>
+<g fill="var(--wood)"><rect x="50" y="86" width="9" height="184"/><rect x="271" y="86" width="9" height="184"/><rect x="59" y="86" width="212" height="9"/><rect x="59" y="261" width="212" height="9"/><rect x="119" y="95" width="92" height="9.5"/></g>
+<g fill="var(--teal)"><rect x="110" y="95" width="9" height="166"/><rect x="211" y="95" width="9" height="166"/></g>
+<g fill="#8e44ad"><rect x="59" y="128.5" width="51" height="7"/><rect x="220" y="128.5" width="51" height="7"/><rect x="59" y="197.5" width="51" height="7"/><rect x="220" y="197.5" width="51" height="7"/></g>
+<g fill="var(--ink)" opacity=".75">
+<path d="M59 95h10v4h-6v8h-4z"/><path d="M271 95h-10v4h6v8h4z"/><path d="M59 261h10v-4h-6v-8h-4z"/><path d="M271 261h-10v-4h6v-8h4z"/>
+<path d="M110 95h-10v4h6v8h4z"/><path d="M220 95h10v4h-6v8h-4z"/><path d="M110 261h-10v-4h6v-8h4z"/><path d="M220 261h10v-4h-6v-8h-4z"/>
+<path d="M119 104.5h10v4h-6v8h-4z"/><path d="M211 104.5h-10v4h6v8h4z"/>
+</g>
+<g font-family="IBM Plex Sans,sans-serif" fill="var(--ink)" text-anchor="middle">
+<text x="165" y="188" font-size="14" font-weight="600">Porta</text>
+<text x="165" y="206" font-size="12">1,0 m, abre para fora</text>
+<text x="84" y="46" font-size="12">0,75</text><text x="165" y="46" font-size="12">1,0</text><text x="246" y="46" font-size="12">0,75</text>
+<line x1="50" y1="56" x2="280" y2="56" stroke="var(--muted)"/><line x1="50" y1="52" x2="50" y2="60" stroke="var(--muted)"/><line x1="119" y1="52" x2="119" y2="60" stroke="var(--muted)"/><line x1="211" y1="52" x2="211" y2="60" stroke="var(--muted)"/><line x1="280" y1="52" x2="280" y2="60" stroke="var(--muted)"/>
+<text x="165" y="300" font-size="12" fill="var(--muted)">viga da fundação</text>
+</g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="11" fill="var(--ink)">
+<rect x="40" y="312" width="12" height="8" fill="var(--wood)"/><text x="56" y="320">quadro e verga</text>
+<rect x="150" y="312" width="12" height="8" fill="var(--teal)"/><text x="166" y="320">ombreiras</text>
+<rect x="240" y="312" width="12" height="8" fill="#8e44ad"/><text x="256" y="320">tábua simples</text>
+</g>
+</svg>
+<figcaption>Vista frontal conforme o desenho da Daniela. A travessa de base fica inteira sob a porta.</figcaption>
+</figure>
+</div>
+
+<div class="blk" id="ent-lista">
+<h2>Lista de peças</h2>
+<p>Quantidades da parede de entrada. As ombreiras medem 1,86 m, a altura de 2,0 m menos as duas travessas de 7 cm.</p>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Medida</th><th>Qtd.</th></tr></thead>
+<tbody>
+<tr><td>Montantes (2 vigas)</td><td class="n">3 tábuas de 2,5 × 7 cm × 2,0 m</td><td class="n">6 tábuas</td></tr>
+<tr><td>Travessa de topo e de base (2 vigas)</td><td class="n">3 tábuas × 2,36 m</td><td class="n">6 tábuas</td></tr>
+<tr><td>Ombreiras (2 vigas)</td><td class="n">3 tábuas × 1,86 m</td><td class="n">6 tábuas</td></tr>
+<tr><td>Verga (1 viga)</td><td class="n">3 tábuas × 1,0 m</td><td class="n">3 tábuas</td></tr>
+<tr><td>Tábuas simples</td><td class="n">1 tábua × ~0,6 m</td><td class="n">4</td></tr>
+<tr><td>Pinus total</td><td class="n">42,7 m (47 m com 10% de perda)</td><td class="n">~16 barras de 3 m</td></tr>
+<tr><td>Parafuso Torx estrutural 6 × 120</td><td class="n">4 por ponta de travessa, 2 por ponta de ombreira e de verga</td><td class="n">28</td></tr>
+<tr><td>Chipboard 5 × 70 (laminar)</td><td class="n">com cola entre as tábuas</td><td class="n">~160</td></tr>
+<tr><td>Chipboard 5 × 70 (tábuas simples)</td><td class="n">1 por ponta</td><td class="n">8</td></tr>
+<tr><td>Cantoneira 60 × 60 × 50 mm</td><td class="n">4 cantos, 4 pontas das ombreiras, 2 da verga</td><td class="n">10 (2 kits de 8)</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="blk" id="ent-montar">
+<h2>Como montar</h2>
+<p>Mesma fixação das outras paredes: Torx 6 × 120 mais cantoneira do mesmo kit. Monte deitada no chão.</p>
+<ol class="steps">
+<li><b>Laminar as vigas</b>Cola entre as tábuas e chipboard 5 × 70, com as emendas deslocadas.</li>
+<li><b>Montar o quadro</b>Montantes por fora, travessa de topo e de base inteiras entre eles. Torx pelo montante e cantoneiras nos 4 cantos.</li>
+<li><b>Fixar as ombreiras</b>Marque 0,75 m e 1,75 m a partir de um canto. Encaixe as duas ombreiras entre as travessas, com 2 Torx por ponta e cantoneira no lado de fora.</li>
+<li><b>Fixar a verga</b>Encaixe a verga de 1,0 m entre as ombreiras, encostada na travessa de topo, com 2 Torx por ponta e cantoneira.</li>
+<li><b>Encaixar as tábuas simples</b>Duas por lado, a 0,75 m e 1,5 m do piso, entre o montante e a ombreira, como no encontro C das outras paredes.</li>
+<li><b>Conferir o esquadro e levantar</b>Diagonais iguais, cerca de 3,20 m. Apoie na viga do perímetro, alinhe e escore.</li>
+</ol>
+</div>
+
+<div class="blk" id="ent-decisoes">
+<h2>Decisões</h2>
+<div class="dec">
+<div><span class="tag ok">Escolhido</span><b>Porta de 1,0 m no centro, abrindo para fora</b>Vão a 0,75 m de cada canto.</div>
+<div><span class="tag ok">Escolhido</span><b>Travessa de base inteira</b>Não é cortada no vão e serve de soleira.</div>
+<div><span class="tag ok">Escolhido</span><b>Duas ombreiras e uma verga, sem viga curta</b>A verga fica encostada na travessa de topo. Não há viga em pé extra nos lados.</div>
+<div><span class="tag ok">Escolhido</span><b>Tábuas simples nos lados</b>Duas por lado, a 0,75 m e 1,5 m do piso.</div>
+<div><span class="tag ok">Escolhido</span><b>Mesma fixação das outras paredes</b>Torx 6 × 120 mais cantoneira do mesmo kit.</div>
+<div><span class="tag ok">Escolhido</span><b>Porta feita sob medida</b>A folha é construída para o vão livre de cerca de 1,79 m, sem retirar a verga. Medir o vão pronto antes de cortar a folha.</div>
+<div><span class="tag">Em aberto</span><b>Batente e dobradiças</b>Falta definir o lado da dobradiça e como o batente é fixado nas ombreiras.</div>
+</div>
+</div>
+</section>
+<section class="p" id="p-telhado" data-panel="telhado" hidden>
+<div class="blk" id="tel-descricao">
+<h2>Descrição</h2>
+<p>A casa é feita de módulos empilhados: fundação, quatro paredes, um quadro de topo igual à fundação e o telhado. Acima do quadro vai um telhado de duas águas, com 20% de inclinação e beiral de 25 cm. A cumeeira corre paralela ao lado de 2,64 m, então a entrada fica na empena e a água do beiral não cai na porta.</p>
+<div class="facts">
+<div><b>20%</b><span>inclinação, subida de 0,25 m</span></div>
+<div><b>3 tesouras</b><span>nas empenas e no meio</span></div>
+<div><b>6 telhas</b><span>fibrocimento 1,53 × 1,10 m</span></div>
+<div><b>~R$ 250</b><span>só as telhas, sem cumeeira</span></div>
+</div>
+<p class="sub">Vista explodida</p>
+<figure class="fig">
+<svg viewBox="0 0 380 300" role="img" aria-label="Vista explodida: fundação, paredes, quadro de topo e telhado">
+<g fill="#b5532c"><polygon points="20,70 100,36 180,70"/></g>
+<g fill="var(--teal)"><rect x="30" y="84" width="140" height="16" rx="2"/></g>
+<g fill="var(--wood)"><rect x="30" y="112" width="140" height="100" rx="2"/></g>
+<g fill="var(--block)"><rect x="30" y="224" width="140" height="16" rx="2"/><rect x="36" y="242" width="14" height="14"/><rect x="82" y="242" width="14" height="14"/><rect x="104" y="242" width="14" height="14"/><rect x="150" y="242" width="14" height="14"/></g>
+<g stroke="var(--muted)" stroke-width="1.2" fill="none"><path d="M100 74v8m-3-3l3 3l3-3"/><path d="M100 102v8m-3-3l3 3l3-3"/><path d="M100 214v8m-3-3l3 3l3-3"/></g>
+<g font-family="IBM Plex Sans,sans-serif" fill="var(--ink)">
+<text x="196" y="58" font-size="14" font-weight="600">Telhado</text><text x="196" y="76" font-size="12">2 águas, 3 tesouras</text>
+<text x="196" y="88" font-size="14" font-weight="600">Quadro de topo</text><text x="196" y="104" font-size="12">igual à fundação</text>
+<text x="196" y="158" font-size="14" font-weight="600">Paredes</text><text x="196" y="176" font-size="12">4 de 2,5 × 2,0 m</text>
+<text x="196" y="228" font-size="14" font-weight="600">Fundação</text><text x="196" y="244" font-size="12">quadro sobre 20 blocos</text>
+<text x="20" y="284" font-size="12" fill="var(--muted)">Alturas sem escala. Fundação e quadro medem 2,64 × 2,5 m.</text>
+</g>
+</svg>
+<figcaption>Cada módulo encaixa no de baixo. O quadro de topo repete a lista de peças da fundação.</figcaption>
+</figure>
+
+<p class="sub">Vista frontal, olhando para a empena</p>
+<figure class="fig">
+<svg viewBox="0 0 380 390" role="img" aria-label="Vista frontal: parede, quadro de topo, linha, pendural, caibros, ripas e telha">
+<rect x="52" y="300" width="245" height="10" fill="var(--block)" opacity=".7"/>
+<g fill="var(--wood)"><rect x="62" y="124" width="225" height="176" opacity=".35"/><rect x="62" y="124" width="9" height="176"/><rect x="278" y="124" width="9" height="176"/></g>
+<rect x="62" y="117" width="225" height="7" fill="var(--teal)"/>
+<rect x="62" y="110" width="225" height="7" fill="var(--wood)"/>
+<rect x="168" y="87.5" width="13" height="22.5" fill="#8e44ad"/>
+<g fill="var(--teal)"><polygon points="39.5,114.5 174.5,87.5 174.5,80.5 39.5,107.5"/><polygon points="309.5,114.5 174.5,87.5 174.5,80.5 309.5,107.5"/><rect x="168" y="74" width="13" height="13.5"/></g>
+<g fill="var(--wood)"><rect x="41.5" y="99.4" width="7" height="7"/><rect x="108.5" y="86" width="7" height="7"/><rect x="156.5" y="76.4" width="7" height="7"/><rect x="300.5" y="99.4" width="7" height="7"/><rect x="233.5" y="86" width="7" height="7"/><rect x="185.5" y="76.4" width="7" height="7"/></g>
+<g fill="#b5532c"><polygon points="39.5,97.5 174.5,70.5 174.5,73.5 39.5,100.5"/><polygon points="309.5,97.5 174.5,70.5 174.5,73.5 309.5,100.5"/></g>
+<g stroke="var(--muted)" stroke-width=".7"><line x1="62" y1="326" x2="287" y2="326"/><line x1="62" y1="322" x2="62" y2="330"/><line x1="287" y1="322" x2="287" y2="330"/><line x1="39.5" y1="52" x2="62" y2="52"/><line x1="192" y1="66" x2="180" y2="96"/></g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="12" fill="var(--ink)">
+<text x="174.5" y="344" text-anchor="middle">2,5 m entre as paredes</text>
+<text x="30" y="44">beiral 0,25 m</text>
+<text x="196" y="62">pendural 0,25 m</text>
+<text x="76" y="212" font-size="11" fill="var(--muted)">parede, sem escala</text>
+</g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="11" fill="var(--ink)">
+<rect x="40" y="356" width="12" height="9" fill="var(--teal)"/><text x="58" y="364">quadro, caibro, cumeeira</text>
+<rect x="210" y="356" width="12" height="9" fill="#8e44ad"/><text x="228" y="364">pendural</text>
+<rect x="40" y="374" width="12" height="9" fill="var(--wood)"/><text x="58" y="382">linha e ripa</text>
+<rect x="210" y="374" width="12" height="9" fill="#b5532c"/><text x="228" y="382">telha</text>
+</g>
+</svg>
+<figcaption>A linha da tesoura apoia no quadro de topo, que apoia nas paredes.</figcaption>
+</figure>
+
+<p class="sub">Vista lateral, olhando para o beiral</p>
+<figure class="fig">
+<svg viewBox="0 0 380 330" role="img" aria-label="Vista lateral: telhado de 2,84 m com três telhas por água, quadro de topo, parede e fundação">
+<rect x="62" y="71" width="94.5" height="27" fill="#b5532c" fill-opacity=".3" stroke="#b5532c"/><rect x="156.5" y="71" width="94.5" height="27" fill="#b5532c" fill-opacity=".3" stroke="#b5532c"/><rect x="251" y="71" width="66.6" height="27" fill="#b5532c" fill-opacity=".3" stroke="#b5532c"/>
+<line x1="317.6" y1="66" x2="317.6" y2="104" stroke="var(--screw)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<g fill="var(--teal)"><rect x="67.5" y="98" width="7" height="7"/><rect x="186.3" y="98" width="7" height="7"/><rect x="305" y="98" width="7" height="7"/></g>
+<rect x="71" y="102" width="237.6" height="8" fill="var(--teal)" opacity=".75"/>
+<rect x="71" y="110" width="237.6" height="180" fill="var(--wood)" opacity=".3"/>
+<g fill="var(--wood)"><rect x="71" y="110" width="9" height="180"/><rect x="299.6" y="110" width="9" height="180"/></g>
+<rect x="71" y="290" width="237.6" height="10" fill="var(--block)" opacity=".7"/>
+<g stroke="var(--muted)" stroke-width=".7"><line x1="62" y1="50" x2="317.6" y2="50"/><line x1="62" y1="46" x2="62" y2="54"/><line x1="317.6" y1="46" x2="317.6" y2="54"/></g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="12" fill="var(--ink)">
+<text x="190" y="40" text-anchor="middle">2,84 m ao longo da cumeeira</text>
+<text x="190" y="64" text-anchor="middle" font-size="11" fill="var(--muted)">cumeeira</text>
+<text x="190" y="196" text-anchor="middle" font-size="11" fill="var(--muted)">parede de 2,5 × 2,0 m entre as paredes das empenas</text>
+<text x="190" y="322" text-anchor="middle" font-size="11" fill="var(--muted)">3 telhas por água, a terceira cortada. Tesouras em verde.</text>
+</g>
+</svg>
+<figcaption>A parede de 2,5 m do beiral fica entre as duas paredes das empenas, na mesma junção de topo da fundação.</figcaption>
+</figure>
+
+<p class="sub">Planta do quadro de topo</p>
+<figure class="fig">
+<svg viewBox="0 0 380 330" role="img" aria-label="Planta do quadro de topo com as quatro transversais e as três linhas das tesouras por cima">
+<g fill="var(--wood)"><rect x="60" y="50" width="7" height="237"/><rect x="304" y="50" width="7" height="237"/><rect x="67" y="50" width="237" height="7"/><rect x="67" y="280" width="237" height="7"/></g>
+<g fill="var(--teal)"><rect x="67" y="96" width="237" height="7"/><rect x="67" y="142" width="237" height="7"/><rect x="67" y="188" width="237" height="7"/><rect x="67" y="234" width="237" height="7"/></g>
+<g fill="#8e44ad"><rect x="62" y="44" width="3" height="249"/><rect x="306" y="44" width="3" height="249"/><rect x="182" y="44" width="7" height="249" opacity=".85"/></g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="12" fill="var(--ink)" text-anchor="middle">
+<text x="187" y="22">2,64 m</text><line x1="60" y1="30" x2="311" y2="30" stroke="var(--muted)"/>
+<text x="187" y="312" font-size="11">linhas em roxo: duas sobre as laterais e uma no centro</text>
+</g>
+</svg>
+<figcaption>As três linhas de 2,5 m cruzam o quadro, apoiadas nas vigas de topo e de fundo.</figcaption>
+</figure>
+<p class="sub">Fechamento do triângulo da empena</p>
+<p>Nas duas empenas, o espaço entre a linha e os caibros (base 2,5 m, altura 0,25 m) é fechado com tábuas simples em pé, lado a lado, como um tapume. Elas ficam por fora da tesoura, apoiadas na linha e nos caibros, e o topo de cada uma é cortado no ângulo do telhado. Esse fechamento é estrutural: o revestimento externo entra por cima dele depois.</p>
+<figure class="fig">
+<svg viewBox="0 0 380 230" role="img" aria-label="Empena vista de frente: tesoura com 36 tábuas simples em pé fechando o triângulo">
+<g fill="var(--teal)"><rect x="30" y="150" width="320" height="10"/><polygon points="30,150 190,118 190,109 30,141"/><polygon points="350,150 190,118 190,109 350,141"/><rect x="185" y="118" width="10" height="32"/></g>
+<g fill="var(--wood)" stroke="var(--bg)" stroke-width=".6"><rect x="30.0" y="149.1" width="8.9" height="0.9"/><rect x="38.9" y="147.3" width="8.9" height="2.7"/><rect x="47.8" y="145.6" width="8.9" height="4.4"/><rect x="56.7" y="143.8" width="8.9" height="6.2"/><rect x="65.6" y="142.0" width="8.9" height="8.0"/><rect x="74.4" y="140.2" width="8.9" height="9.8"/><rect x="83.3" y="138.4" width="8.9" height="11.6"/><rect x="92.2" y="136.7" width="8.9" height="13.3"/><rect x="101.1" y="134.9" width="8.9" height="15.1"/><rect x="110.0" y="133.1" width="8.9" height="16.9"/><rect x="118.9" y="131.3" width="8.9" height="18.7"/><rect x="127.8" y="129.6" width="8.9" height="20.4"/><rect x="136.7" y="127.8" width="8.9" height="22.2"/><rect x="145.6" y="126.0" width="8.9" height="24.0"/><rect x="154.4" y="124.2" width="8.9" height="25.8"/><rect x="163.3" y="122.4" width="8.9" height="27.6"/><rect x="172.2" y="120.7" width="8.9" height="29.3"/><rect x="181.1" y="118.9" width="8.9" height="31.1"/><rect x="190.0" y="118.9" width="8.9" height="31.1"/><rect x="198.9" y="120.7" width="8.9" height="29.3"/><rect x="207.8" y="122.4" width="8.9" height="27.6"/><rect x="216.7" y="124.2" width="8.9" height="25.8"/><rect x="225.6" y="126.0" width="8.9" height="24.0"/><rect x="234.4" y="127.8" width="8.9" height="22.2"/><rect x="243.3" y="129.6" width="8.9" height="20.4"/><rect x="252.2" y="131.3" width="8.9" height="18.7"/><rect x="261.1" y="133.1" width="8.9" height="16.9"/><rect x="270.0" y="134.9" width="8.9" height="15.1"/><rect x="278.9" y="136.7" width="8.9" height="13.3"/><rect x="287.8" y="138.4" width="8.9" height="11.6"/><rect x="296.7" y="140.2" width="8.9" height="9.8"/><rect x="305.6" y="142.0" width="8.9" height="8.0"/><rect x="314.4" y="143.8" width="8.9" height="6.2"/><rect x="323.3" y="145.6" width="8.9" height="4.4"/><rect x="332.2" y="147.3" width="8.9" height="2.7"/><rect x="341.1" y="149.1" width="8.9" height="0.9"/></g>
+<g stroke="var(--muted)" stroke-width=".7"><line x1="30" y1="178" x2="350" y2="178"/><line x1="30" y1="174" x2="30" y2="182"/><line x1="350" y1="174" x2="350" y2="182"/><line x1="368" y1="118" x2="368" y2="150"/><line x1="364" y1="118" x2="372" y2="118"/><line x1="364" y1="150" x2="372" y2="150"/></g>
+<g font-family="IBM Plex Sans,sans-serif" fill="var(--ink)">
+<text x="190" y="198" font-size="12" text-anchor="middle">2,5 m</text>
+<text x="190" y="82" font-size="12" text-anchor="middle">36 tábuas em pé, topo cortado no ângulo</text>
+<text x="190" y="218" font-size="11" text-anchor="middle" fill="var(--muted)">Em verde a tesoura; em madeira o fechamento. Sem escala na altura.</text>
+</g>
+</svg>
+<figcaption>Largura de cada tábua: 7 cm. A altura vai de 0 nas pontas a 0,25 m no centro.</figcaption>
+</figure>
+<div class="facts">
+<div><b>2</b><span>triângulos, um por empena</span></div>
+<div><b>36</b><span>tábuas simples em pé cada</span></div>
+<div><b>~12 m</b><span>de tábua nas duas, com perda</span></div>
+<div><b>~72</b><span>chipboard 4 × 40 (2 por tábua)</span></div>
+</div>
+
+</div>
+
+<div class="blk" id="tel-lista">
+<h2>Lista de peças</h2>
+<p>Todas as vigas têm 3 tábuas de 2,5 × 7 cm, exceto as ripas, de 2 tábuas. O quadro de topo repete a lista da fundação.</p>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Medida</th><th>Qtd.</th></tr></thead>
+<tbody>
+<tr><td>Quadro de topo (8 vigas)</td><td class="n">24 tábuas × 2,5 m, cortes 1 + 1 + 0,5 m</td><td class="n">24 tábuas</td></tr>
+<tr><td>Linhas (3 vigas)</td><td class="n">3 tábuas × 2,5 m</td><td class="n">9 tábuas</td></tr>
+<tr><td>Pendurais (3 vigas)</td><td class="n">3 tábuas × 0,25 m</td><td class="n">9 pedaços</td></tr>
+<tr><td>Caibros (6 vigas)</td><td class="n">3 tábuas × ~1,55 m</td><td class="n">18 tábuas</td></tr>
+<tr><td>Cumeeira (1 viga)</td><td class="n">3 tábuas × 2,84 m</td><td class="n">3 tábuas</td></tr>
+<tr><td>Ripas (6, 3 por água)</td><td class="n">2 tábuas × 2,84 m</td><td class="n">12 tábuas</td></tr>
+<tr><td>Tábuas simples, fechamento das 2 empenas</td><td class="n">36 por empena, 0 a 0,25 m de altura</td><td class="n">~10 m (12 m com perda)</td></tr>
+<tr><td>Pinus total</td><td class="n">~167 m (184 m com 10% de perda)</td><td class="n">~62 barras de 3 m</td></tr>
+<tr><td>Parafuso Torx estrutural 6 × 120</td><td class="n">32 no quadro, 48 no telhado (24 encontros × 2)</td><td class="n">80</td></tr>
+<tr><td>Cantoneira 60 × 60 × 50 mm</td><td class="n">8 no quadro, 24 no telhado</td><td class="n">32 (4 kits de 8, ~R$ 237)</td></tr>
+<tr><td>Cantoneira, fixação das paredes</td><td class="n">3 por parede em cima e 3 embaixo (pontas e meio) × 4 paredes</td><td class="n">24 (3 kits de 8, ~R$ 178)</td></tr>
+<tr><td>Parafuso Torx 6 × 70, fixação das paredes</td><td class="n">2 por cantoneira</td><td class="n">48</td></tr>
+<tr><td>Chipboard 5 × 70, laminar vigas</td><td class="n">quadro 220 a 250, telhado ~330</td><td class="n">~560</td></tr>
+<tr><td>Chipboard 4 × 40, fechamento das empenas</td><td class="n">2 por tábua, na linha e no caibro</td><td class="n">~144</td></tr>
+<tr><td>Chipboard 5 × 70, ripas nos caibros</td><td class="n">1 por cruzamento</td><td class="n">18</td></tr>
+<tr><td>Telha fibrocimento 1,53 × 1,10 m</td><td class="n">R$ 41,70 cada</td><td class="n">6 (R$ 250,20)</td></tr>
+<tr><td>Cumeeira de fibrocimento</td><td class="n">cobrir 2,84 m</td><td class="n">a cotar</td></tr>
+<tr><td>Fixadores de telha com vedação</td><td class="n">4 a 6 por telha, conferir no manual</td><td class="n">~36</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="blk" id="tel-montar">
+<h2>Como montar</h2>
+<p>Mesma fixação de todo o projeto: Torx 6 × 120 mais cantoneira do mesmo kit. Monte quadro e tesouras no chão e levante.</p>
+<ol class="steps">
+<li><b>Laminar as vigas</b>Cola entre as tábuas e chipboard 5 × 70, emendas deslocadas. As ripas levam só 2 tábuas.</li>
+<li><b>Montar o quadro de topo</b>Igual à fundação: 2 laterais por fora, topo e fundo entre elas e 4 transversais, com Torx e cantoneira. Depois levante sobre as quatro paredes e prenda o quadro nelas com 3 cantoneiras por parede (pontas e meio), cada uma com 2 Torx 6 × 70, um em cada peça. Faça o mesmo na base de cada parede, na fundação.</li>
+<li><b>Montar cada tesoura no chão</b>Pendural de 0,25 m no meio da linha de 2,5 m e os dois caibros saindo das pontas da linha até o alto do pendural. 2 Torx e uma cantoneira por encontro. Faça as 3 iguais.</li>
+<li><b>Levantar as tesouras sobre o quadro</b>Duas alinhadas com as laterais do quadro, nas empenas, e uma no centro. As pontas da linha apoiam nas vigas de topo e de fundo.</li>
+<li><b>Colocar a cumeeira</b>Viga de 2,84 m entre os caibros do alto, sobre os pendurais.</li>
+<li><b>Fixar as ripas</b>Três por água: a cerca de 6 cm da ponta do beiral, a 0,82 m e a 0,16 m da cumeeira, medidos ao longo do caimento, todas no mesmo plano.</li>
+<li><b>Fechar o triângulo das empenas</b>Corte 36 tábuas simples por empena, com o topo no ângulo do caimento. Fixe cada uma por fora da tesoura com 2 chipboard 4 × 40, um na linha e um no caibro. Sem folga entre elas.</li>
+<li><b>Telhar</b>Uma telha por água no sentido do caimento, 3 por água, com recobrimento lateral de um quarto de onda. A cumeeira vai por último.</li>
+</ol>
+</div>
+
+<div class="blk" id="tel-decisoes">
+<h2>Decisões</h2>
+<div class="dec">
+<div><span class="tag ok">Escolhido</span><b>Casa modular em camadas</b>Fundação, paredes, quadro de topo e telhado, cada módulo apoiado no de baixo.</div>
+<div><span class="tag ok">Escolhido</span><b>Quadro de topo igual à fundação</b>2,64 × 2,5 m, 8 vigas, 4 transversais. Amarra as 4 paredes e recebe as tesouras. As paredes de 2,5 m do beiral ficam entre as das empenas, na junção de topo.</div>
+<div><span class="tag ok">Escolhido</span><b>Duas águas, 20%, beiral de 25 cm</b>Acima do mínimo da telha, com subida de 0,25 m na cumeeira.</div>
+<div><span class="tag ok">Escolhido</span><b>Cumeeira paralela ao lado de 2,64 m</b>A entrada fica na empena, protegida da água do beiral.</div>
+<div><span class="tag ok">Escolhido</span><b>Telha de fibrocimento 1,53 × 1,10 m</b>Cerca de R$ 250 contra cerca de R$ 1.016 do PVC colonial, que pede 8 telhas de 2,30 m com muita sobra.</div>
+<div><span class="tag ok">Escolhido</span><b>3 tesouras com pendural</b>Linha, pendural de 0,25 m e dois caibros em cada uma.</div>
+<div><span class="tag no">Descartado</span><b>PVC colonial Afort</b>Mais leve, mas bem mais caro para esta cobertura.</div>
+<div><span class="tag ok">Escolhido</span><b>Fixação das paredes com parafuso e cantoneira</b>3 cantoneiras do mesmo kit por parede, em cima (no quadro) e embaixo (na fundação), pontas e meio, com 2 Torx 6 × 70 cada. A cantoneira também segura o vento que tenta levantar o telhado.</div>
+<div><span class="tag">Em aberto</span><b>Peso do fibrocimento</b>Estimado em 150 a 180 kg. Conferir o peso real e a espessura de 5 ou 6 mm.</div>
+<div><span class="tag">Em aberto</span><b>Cumeeira de fibrocimento e fixadores</b>Cotar o preço e conferir a quantidade de fixadores no manual.</div>
+<div><span class="tag ok">Escolhido</span><b>Triângulo da empena com tábuas simples em pé</b>36 por empena, por fora da tesoura, com o topo cortado no ângulo. Cabe em sobras de palete e o revestimento externo entra por cima.</div>
+</div>
+</div>
+</section>
+<section class="p" id="p-revestimentos-internos" data-panel="revestimentos-internos" hidden><div class="empty"><h2>Revestimentos internos</h2><p>Descrição, lista de peças, montagem e decisões entram aqui na próxima etapa.</p></div></section>
+<section class="p" id="p-revestimentos-externos" data-panel="revestimentos-externos" hidden>
+<div class="blk" id="ext-descricao">
+<h2>Descrição</h2>
+<p>O acabamento externo é de costaneira de eucalipto tratada, deitada (paralela ao piso), em fiadas sobrepostas e pregadas nas vigas em pé. Atrás vai uma manta de lona. Cada costaneira tem cerca de 10 cm de largura e cobre 2 cm da fiada de baixo, deixando 8 cm à vista. Você corta as peças no comprimento.</p>
+<div class="facts">
+<div><b>26</b><span>fiadas por parede, 2,1 m</span></div>
+<div><b>~255 m</b><span>de costaneira, 280 m com perda</span></div>
+<div><b>~700</b><span>pregos anelados de 7 cm</span></div>
+<div><b>30 m²</b><span>de manta de lona, 1 rolo</span></div>
+</div>
+<p class="sub">Parede vista de fora</p>
+<figure class="fig">
+<svg viewBox="0 0 380 340" role="img" aria-label="Parede de 2,5 por 2,1 m com 26 fiadas de costaneira, pregos nas vigas em pé e peças de canto">
+<g fill="var(--wood)" stroke="var(--bg)" stroke-width=".5"><rect x="48" y="30.0" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="39.7" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="49.4" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="59.1" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="68.8" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="78.5" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="88.2" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="97.8" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="107.5" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="117.2" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="126.9" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="136.6" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="146.3" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="156.0" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="165.7" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="175.4" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="185.1" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="194.8" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="204.5" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="214.2" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="223.8" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="233.5" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="243.2" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="252.9" width="284" height="8.9" rx="1" fill-opacity="0.6"/><rect x="48" y="262.6" width="284" height="8.9" rx="1" fill-opacity="1"/><rect x="48" y="272.3" width="284" height="8.9" rx="1" fill-opacity="0.6"/></g>
+<g fill="var(--teal)"><rect x="40" y="30" width="8" height="252"/><rect x="332" y="30" width="8" height="252"/></g>
+<g fill="var(--ink)"><circle cx="100" cy="44.5" r="1.6"/><circle cx="160" cy="44.5" r="1.6"/><circle cx="220" cy="44.5" r="1.6"/><circle cx="280" cy="44.5" r="1.6"/><circle cx="100" cy="73.6" r="1.6"/><circle cx="160" cy="73.6" r="1.6"/><circle cx="220" cy="73.6" r="1.6"/><circle cx="280" cy="73.6" r="1.6"/><circle cx="100" cy="102.7" r="1.6"/><circle cx="160" cy="102.7" r="1.6"/><circle cx="220" cy="102.7" r="1.6"/><circle cx="280" cy="102.7" r="1.6"/><circle cx="100" cy="131.8" r="1.6"/><circle cx="160" cy="131.8" r="1.6"/><circle cx="220" cy="131.8" r="1.6"/><circle cx="280" cy="131.8" r="1.6"/><circle cx="100" cy="160.8" r="1.6"/><circle cx="160" cy="160.8" r="1.6"/><circle cx="220" cy="160.8" r="1.6"/><circle cx="280" cy="160.8" r="1.6"/><circle cx="100" cy="189.9" r="1.6"/><circle cx="160" cy="189.9" r="1.6"/><circle cx="220" cy="189.9" r="1.6"/><circle cx="280" cy="189.9" r="1.6"/><circle cx="100" cy="219.0" r="1.6"/><circle cx="160" cy="219.0" r="1.6"/><circle cx="220" cy="219.0" r="1.6"/><circle cx="280" cy="219.0" r="1.6"/><circle cx="100" cy="248.1" r="1.6"/><circle cx="160" cy="248.1" r="1.6"/><circle cx="220" cy="248.1" r="1.6"/><circle cx="280" cy="248.1" r="1.6"/><circle cx="100" cy="277.2" r="1.6"/><circle cx="160" cy="277.2" r="1.6"/><circle cx="220" cy="277.2" r="1.6"/><circle cx="280" cy="277.2" r="1.6"/></g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="12" fill="var(--ink)" text-anchor="middle"><text x="190" y="306">Parede de 2,5 × 2,1 m, vista de fora</text><text x="190" y="324" fill="var(--muted)">Pontos: pregos nas vigas em pé, a cada 0,5 m. Peças de canto em verde.</text></g>
+</svg>
+<figcaption>As emendas ficam sempre em cima de uma viga em pé e alternam de posição entre fiadas.</figcaption>
+</figure>
+<p class="sub">Corte vertical da parede</p>
+<figure class="fig">
+<svg viewBox="0 0 380 340" role="img" aria-label="Corte da parede: viga, manta, quatro costaneiras sobrepostas, prego e tábua de arranque">
+<rect x="40" y="30" width="72" height="232" fill="var(--block)" opacity=".7"/>
+<rect x="30" y="262" width="90" height="28" fill="var(--block)" opacity=".45"/>
+<line x1="113" y1="30" x2="113" y2="262" stroke="#8e44ad" stroke-width="2"/>
+<rect x="116" y="238" width="12" height="24" fill="var(--teal)"/>
+<g fill="var(--wood)" stroke="var(--bg)" stroke-width=".6"><polygon points="116,190 128,190 143,250 131,250"/><polygon points="116,142 128,142 143,202 131,202"/><polygon points="116,94 128,94 143,154 131,154"/><polygon points="116,46 128,46 143,106 131,106"/></g>
+<g stroke="var(--ink)" stroke-width="1.4"><line x1="146" y1="244" x2="82" y2="244"/><line x1="146" y1="196" x2="82" y2="196"/><line x1="146" y1="148" x2="82" y2="148"/></g>
+<g stroke="var(--muted)" stroke-width=".6" stroke-dasharray="3 3"><line x1="190" y1="66" x2="140" y2="72"/><line x1="190" y1="124" x2="132" y2="136"/><line x1="190" y1="190" x2="150" y2="196"/><line x1="190" y1="250" x2="124" y2="252"/><line x1="190" y1="300" x2="114" y2="262"/></g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="12" fill="var(--ink)"><text x="76" y="150" text-anchor="middle">viga em pé</text><text x="75" y="280" text-anchor="middle">fundação</text><text x="196" y="64">costaneira de 10 cm</text><text x="196" y="122">sobreposição de 2 cm</text><text x="196" y="188">prego anelado de 7 cm</text><text x="196" y="248">tábua de arranque</text><text x="196" y="304">manta de lona</text><text x="190" y="326" text-anchor="middle" fill="var(--muted)">Corte vertical, de baixo para cima, 8 cm à vista por fiada</text></g>
+</svg>
+<figcaption>O prego atravessa a costaneira de cima, a de baixo e a manta, e entra cerca de 3 cm na viga.</figcaption>
+</figure>
+</div>
+
+<div class="blk" id="ext-lista">
+<h2>Lista de peças</h2>
+<p>Conta para o perímetro externo de cerca de 10,3 m, com altura de 2,1 m. Fica de fora a porta e o acabamento do batente.</p>
+<div class="tw"><table>
+<thead><tr><th>Item</th><th>Medida</th><th>Qtd.</th></tr></thead>
+<tbody>
+<tr><td>Costaneira de eucalipto tratada, paredes</td><td class="n">26 fiadas × 10,3 m, menos o vão da porta (22 fiadas × 1,0 m)</td><td class="n">~245 m</td></tr>
+<tr><td>Costaneira, 2 triângulos das empenas</td><td class="n">3 fiadas, ~5,1 m cada</td><td class="n">~10 m</td></tr>
+<tr><td>Costaneira total</td><td class="n">255 m, 280 m com 10% de perda</td><td class="n">~112 peças de 2,5 m</td></tr>
+<tr><td>Tábuas simples de canto (em L)</td><td class="n">2 por canto × 4 cantos × 2,1 m</td><td class="n">~17 m, sobras de palete</td></tr>
+<tr><td>Tábua de arranque</td><td class="n">1 tábua simples ao redor da base</td><td class="n">~10,3 m</td></tr>
+<tr><td>Prego anelado galvanizado, 7 cm (18 × 30)</td><td class="n">1 por viga em pé, a cada 0,5 m, por fiada</td><td class="n">~700</td></tr>
+<tr><td>Manta de lona</td><td class="n">22 m² de parede + empenas + sobreposição</td><td class="n">1 rolo de 30 m²</td></tr>
+<tr><td>Grampos para a manta</td><td class="n">a cada 20 cm nas vigas</td><td class="n">1 caixa</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="blk" id="ext-montar">
+<h2>Como montar</h2>
+<p>Comece pelas paredes já montadas, em pé sobre a fundação e com o quadro de topo no lugar.</p>
+<ol class="steps">
+<li><b>Grampear a manta</b>De baixo para cima, com 10 cm de sobreposição entre as faixas, a de cima por cima da de baixo. Grampo nas vigas em pé a cada 20 cm.</li>
+<li><b>Pregar a tábua de arranque</b>Uma tábua simples ao redor da base, para inclinar a primeira fiada. A costaneira passa uns 2 cm da borda da fundação, escorrendo a água para fora.</li>
+<li><b>Colocar a primeira fiada</b>Costaneira deitada, apoiada na tábua de arranque, um prego em cada viga em pé.</li>
+<li><b>Subir as fiadas</b>Cada uma cobre 2 cm da de baixo e deixa 8 cm à vista. O prego passa pela região da sobreposição e entra cerca de 3 cm na viga. Emende só em cima de uma viga em pé e alterne a posição.</li>
+<li><b>Fechar os cantos</b>Duas tábuas simples em pé, em L, cobrindo as pontas das costaneiras nos quatro cantos.</li>
+<li><b>Revestir as empenas</b>As 3 fiadas do triângulo são pregadas nas tábuas em pé que fecham a empena, cortadas no ângulo do telhado.</li>
+<li><b>Conferir o topo</b>A última fiada sobe até o quadro de topo, protegida pelo beiral de 25 cm. Vede qualquer fresta com cordão de vedação.</li>
+</ol>
+</div>
+
+<div class="blk" id="ext-decisoes">
+<h2>Decisões</h2>
+<div class="dec">
+<div><span class="tag ok">Escolhido</span><b>Costaneira de eucalipto tratada, deitada</b>Paralela ao piso, pregada nas vigas em pé.</div>
+<div><span class="tag ok">Escolhido</span><b>Sobreposta, tipo clapboard</b>2 cm de sobreposição, 8 cm à vista. A água escorre por cima das emendas.</div>
+<div><span class="tag ok">Escolhido</span><b>Manta de lona atrás</b>Entre a madeira da parede e a costaneira.</div>
+<div><span class="tag ok">Escolhido</span><b>Fixação em prego</b>Anelado galvanizado de 7 cm, um por viga em pé a cada 0,5 m.</div>
+<div><span class="tag ok">Escolhido</span><b>Peças cortadas por você</b>Comprimento livre, emendas sempre em cima de uma viga em pé.</div>
+<div><span class="tag">Em aberto</span><b>Tratamento e acabamento</b>Se vai passar verniz ou óleo na costaneira, ou deixar o tratado natural.</div>
+<div><span class="tag">Em aberto</span><b>Formato da costaneira</b>Lado convexo para fora ou para dentro. Se o lado com casca ficar para fora, as frestas pedem mais atenção.</div>
+<div><span class="tag">Em aberto</span><b>Porta e batente</b>Acabamento ao redor do vão da porta e da própria porta.</div>
+</div>
+</div>
+</section>
+</main>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('nav a'));
+  var panels=[].slice.call(document.querySelectorAll('[data-panel]'));
+  function show(){
+    var h=(location.hash||'').replace('#','');
+    var ok=tabs.some(function(t){return t.dataset.tab===h});
+    if(!ok)h='fundacao';
+    tabs.forEach(function(t){
+      if(t.dataset.tab===h)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
+    });
+    panels.forEach(function(p){p.hidden=p.dataset.panel!==h});
+  }
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+</body>
+</html>
