@@ -2,7 +2,7 @@
 
 Casa de ferramentas em madeira, estilo norte-americano, feita de pinus laminado (tábuas de 2,5 × 7 cm em vigas de 3) e madeira de reaproveitamento, principalmente paletes desmontados.
 
-Estrutura: fundação sobre blocos, 4 paredes de 2,5 × 2,0 m, quadro de topo e telhado de 2 águas em fibrocimento, com revestimento externo em costaneira de eucalipto tratada.
+Estrutura: fundação sobre blocos, 4 paredes de 2,5 × 2,0 m, quadro de topo e telhado de uma água em fibrocimento, caindo da porta para o fundo, com revestimento externo em costaneira de eucalipto tratada.
 
 ## Conteúdo
 
